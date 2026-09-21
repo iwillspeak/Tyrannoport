@@ -23,10 +23,10 @@
                 </div>
                 <div>
                     <span class="Progress">
-                        <span class="Progress-item color-bg-success-inverse" style="width: {{ summary.pass_percentage }}%;"></span>
-                        <span class="Progress-item color-bg-danger-inverse" style="width: {{ summary.failed_percentage }}%;"></span>
-                        {% if summary.skipped_percentage > 0 %}<span class="Progress-item color-bg-warning-inverse" style="width: {{ summary.skipped_percentage }}%;"></span>{% endif -%}
-                        {% if summary.other_percentage > 0 %}<span class="Progress-item color-bg-info-inverse" style="width: {{ summary.other_percentage }}%;"></span>{% endif -%}
+                        <span class="Progress-item color-bg-success-inverse" style="width: {{ summary.pass_percentage | css_number }}%;"></span>
+                        <span class="Progress-item color-bg-danger-inverse" style="width: {{ summary.failed_percentage | css_number }}%;"></span>
+                        {% if summary.skipped_percentage > 0 %}<span class="Progress-item color-bg-warning-inverse" style="width: {{ summary.skipped_percentage | css_number }}%;"></span>{% endif -%}
+                        {% if summary.other_percentage > 0 %}<span class="Progress-item color-bg-info-inverse" style="width: {{ summary.other_percentage | css_number }}%;"></span>{% endif -%}
                     </span>
                 </div>
             </div>
