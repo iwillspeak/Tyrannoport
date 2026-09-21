@@ -32,7 +32,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="flex-shrink-0 col-3 col-md-2 col-xl-1 mr-3">{{ t.duration }}</div>
+                        <div class="flex-shrink-0 col-3 col-md-2 col-xl-1 mr-3">{% if t.duration %}{{ t.duration }}{% else %}&mdash;{% endif %}</div>
                         <div class="flex-shrink-0 col-3 col-md-2 col-xl-1 text-right">
                             <span class="Label {% case t.outcome -%}
                                             {% when "Passed" -%}
