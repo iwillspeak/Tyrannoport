@@ -44,7 +44,9 @@ namespace Tyrannoport.Models
 
         public string CodeBase => _test.TestMethod.CodeBase;
 
-        public TimeSpan Duration => TimeSpan.Parse(_result.Duration);
+        // Null when the result carries no duration, as skipped tests often don't.
+        public TimeSpan? Duration =>
+            TimeSpan.TryParse(_result.Duration, out var duration) ? duration : null;
 
         public TestOutcome Outcome => Enum.TryParse<TestOutcome>(_result.Outcome, out var o) ? o : TestOutcome.Other;
 
