@@ -14,6 +14,13 @@ namespace Tyrannoport
         private readonly string _templateBasePath;
         private readonly EmbeddedFileSystem _fileSystem;
 
+        static AssemblyTemplateRepository()
+        {
+            // The shipped templates rely on these, so register them alongside
+            // the templates themselves rather than at the call site.
+            Template.RegisterFilter(typeof(CssFilters));
+        }
+
         public AssemblyTemplateRepository()
             : this(typeof(AssemblyTemplateRepository).Assembly)
         {}
